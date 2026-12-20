@@ -1,0 +1,288 @@
+// All page text lives here so it can be edited without touching the layout.
+// Brand name, contact email and copy are placeholders: replace before going live.
+
+export const brand = {
+  name: 'ADAPT',
+  fullName: 'AI-Driven Automation & Productivity Training',
+  tagline: 'Practical AI for experienced teams',
+  email: 'hello@example.com',
+}
+
+export const about = {
+  title: 'Engineers who speak plain English',
+  paragraphs: [
+    'ADAPT stands for AI-Driven Automation & Productivity Training. We are a small team of engineers who build with AI every day, and we started ADAPT because we kept seeing the same thing: experienced professionals, brilliant at their work, being left behind by tools nobody had shown them how to use.',
+    'We don’t believe in replacing people’s judgement. We believe in giving it more time. Our job is to find the hours lost to repetitive work, build simple, safe ways to win them back, and stay until the new habits stick.',
+  ],
+  values: [
+    { title: 'Practical first', text: 'Every session uses real tasks from the client’s own work.' },
+    { title: 'Safe by default', text: 'Data protection and checking AI output are taught from day one.' },
+    { title: 'Respect for experience', text: 'Your people are the experts. AI drafts; they decide.' },
+    { title: 'Measured results', text: 'We time the work before and after, and report honestly.' },
+  ],
+}
+
+// Placeholder names: replace with the real team before going live.
+export const team = [
+  {
+    name: 'Saadman Sakib',
+    role: 'Consultant',
+    bio: 'Software Engineer with 2+ yrs of Experience',
+    focus: ['Discovery', 'Workflow design'],
+  },
+  {
+    name: 'Sifat Ullah',
+    role: 'Training lead',
+    bio: 'Software Engineer with 2+ yrs of Experience',
+    focus: ['Workshops', 'Prompting'],
+  },
+  {
+    name: 'Tanveer Mahmood',
+    role: 'AI engineer',
+    bio: 'Teaching sessions from basic to advanced',
+    focus: ['LLM', 'Training'],
+  },
+  {
+    name: 'MD Ali Shams',
+    role: 'AI Trainer',
+    bio: 'Drafts the AI use policy, supports the AI Champions and tracks adoption and time saved.',
+    focus: ['Safe use', 'Measurement'],
+  },
+]
+
+export const hero = {
+  eyebrow: 'AI adoption and enablement',
+  title: 'Your people know the work. We help them do it faster with AI, safely.',
+  lead:
+    'We train experienced, non-technical professionals to use tools like ChatGPT, Gemini and Copilot on the tasks they already do every day: reports, emails, spreadsheets and documents. They stay in control and check every result.',
+  stats: [
+    { value: 'Real tasks', label: 'practice on their own work, not toy examples' },
+    { value: '10–15 min', label: 'first demo on a task they already dislike' },
+    { value: '90 days', label: 'of follow-up so the habit sticks' },
+  ],
+}
+
+export const problem = {
+  title: 'Most companies have AI licences. Few people use them well.',
+  points: [
+    {
+      title: 'Experienced, but new to AI',
+      text: 'Senior staff are experts in their field. They are not sure what to ask AI, or whether to trust what it says.',
+    },
+    {
+      title: 'Afraid of doing it wrong',
+      text: 'Worries about confidential data, mistakes and looking inexperienced keep people from starting.',
+    },
+    {
+      title: 'Generic training does not stick',
+      text: '“How ChatGPT works” lectures fade within weeks. People need help with their own tasks.',
+    },
+  ],
+}
+
+export const pillars = [
+  {
+    key: 'Identify',
+    text: 'We interview teams to find repetitive, time-consuming tasks where AI can genuinely help.',
+  },
+  {
+    key: 'Implement',
+    text: 'We design practical AI-assisted workflows, prompts and templates for those exact tasks.',
+  },
+  {
+    key: 'Enable',
+    text: 'We train people hands-on, on their own work, and measure the time and quality gained.',
+  },
+]
+
+export const method = [
+  { step: 'Discover', text: 'Understand each role and its day-to-day responsibilities.' },
+  { step: 'Observe', text: 'Find the repetitive work: “I spend two hours on this every week.”' },
+  { step: 'Analyse', text: 'Decide where AI can help, and where it should not.' },
+  { step: 'Design', text: 'Build a reusable AI-assisted workflow, not one-off prompts.' },
+  { step: 'Test', text: 'Try it on approved or made-up material and compare with the old way.' },
+  { step: 'Train', text: 'Teach the workflow in short, practical sessions.' },
+  { step: 'Measure', text: 'Track time saved, quality, adoption and risk.' },
+]
+
+export const programme = [
+  {
+    phase: 'Prepare',
+    when: 'Week 0',
+    items: ['Interview department heads', 'Agree a one-page AI use policy', 'Pick an AI Champion per team', 'Baseline survey'],
+  },
+  {
+    phase: 'Foundations',
+    when: 'Weeks 1–2',
+    items: ['What AI is and is not', 'Safe use and data rules', 'Prompting with a simple formula'],
+  },
+  {
+    phase: 'Core skills',
+    when: 'Weeks 3–4',
+    items: ['Files, voice and meeting recordings', 'Projects that remember context', 'Research and spreadsheets'],
+  },
+  {
+    phase: 'Department labs',
+    when: 'Weeks 5–6',
+    items: ['Labs on each team’s real tasks', 'Shared prompt library', 'Time a “before” workflow'],
+  },
+  {
+    phase: 'Automate',
+    when: 'Week 7',
+    items: ['Templates, formulas and mail merge', 'Custom assistants for repeat tasks', 'Run the new workflow for a week'],
+  },
+  {
+    phase: 'Show results',
+    when: 'Week 8',
+    items: ['Each team presents before and after', 'Skills check and certificates', 'Agree the rollout plan'],
+  },
+  {
+    phase: 'Sustain',
+    when: 'Days 30–90',
+    items: ['Weekly office hours', 'Champions network', 'Re-measure at 30, 60 and 90 days'],
+  },
+]
+
+export const departments = [
+  {
+    name: 'Sales',
+    tasks: ['Reply to new leads quickly', 'Follow-ups after a site visit or meeting', 'Compare options for a client', 'Practise objections by voice', 'Weekly pipeline summary'],
+    watch: 'Never let AI invent prices, discounts or dates. Paste the official price list.',
+  },
+  {
+    name: 'Marketing',
+    tasks: ['Listings and posts from one fact sheet', 'Content calendars', 'Ad copy variations', 'Analyse customer feedback', 'Competitor research with sources'],
+    watch: 'No fake reviews. Label concept images. Check every claim against approved facts.',
+  },
+  {
+    name: 'Customer service',
+    tasks: ['Calm replies to complaints', 'Reminder and update templates', 'Call recordings into tickets', 'FAQ assistant from approved answers'],
+    watch: 'AI drafts, a person approves and sends. No promises without written approval.',
+  },
+  {
+    name: 'Finance',
+    tasks: ['Write and fix Excel formulas', 'Overdue and collections analysis', 'Budget-vs-actual commentary', 'Turn PDF reports into tables'],
+    watch: 'Re-check every key number in Excel. No account numbers or IDs in prompts.',
+  },
+  {
+    name: 'HR',
+    tasks: ['Job descriptions and interview guides', 'Onboarding plans', 'Policy FAQs and announcements', 'Salary sheet formulas and checks (no real data)'],
+    watch: 'People make hiring decisions, not AI. Salary and medical records never go into AI.',
+  },
+  {
+    name: 'Legal & documents',
+    tasks: ['Plain-language summaries with clause numbers', 'Compare two contract drafts', 'Document checklists', 'First drafts for lawyer review'],
+    watch: 'AI is not a lawyer. A qualified person approves anything legal.',
+  },
+  {
+    name: 'Operations',
+    tasks: ['Write SOPs and checklists', 'Meeting notes into actions', 'Daily reports from voice notes', 'Compare supplier quotations'],
+    watch: 'Safety, structural and design decisions stay with qualified people.',
+  },
+  {
+    name: 'Leadership',
+    tasks: ['Summarise long reports', 'Decision memos with options', 'Board and management decks', 'Market briefs with cited sources'],
+    watch: 'Strategy and financials stay in the company workspace. Check the source of every figure.',
+  },
+]
+
+export const craft = [
+  { letter: 'C', word: 'Context', text: 'The background: who it is for and what happened.' },
+  { letter: 'R', word: 'Role', text: 'Who the AI should act as.' },
+  { letter: 'A', word: 'Ask', text: 'The exact task, with one clear verb.' },
+  { letter: 'F', word: 'Format', text: 'Table, bullets, email, word limit.' },
+  { letter: 'T', word: 'Tone', text: 'Formal, warm or simple, plus limits like “use only my facts”.' },
+]
+
+export const prompts = {
+  weak: 'Write a report about our sales.',
+  strong:
+    'Act as an experienced sales analyst. Analyse the sales data I provide and prepare a monthly report for senior management. Sections: executive summary, performance, trends, challenges, recommendations. Use only the data I provide. Do not invent numbers. Clearly list anything missing.',
+}
+
+export const automation = [
+  { level: 1, title: 'Saved prompts', text: 'Tested prompts people copy, fill in and reuse every week.' },
+  { level: 2, title: 'Projects & custom assistants', text: 'A Project, Gem or custom GPT that already knows the rules, files and format.' },
+  { level: 3, title: 'AI builds it, your tools run it', text: 'AI writes the formulas, templates and macros. Excel and Word do the monthly work, so sensitive data never goes to AI.' },
+  { level: 4, title: 'Scheduled & connected', text: 'Timed tasks and connected apps for non-sensitive work, with IT approval.' },
+]
+
+export const safety = {
+  lights: [
+    { tone: 'green', label: 'Green: allowed', text: 'Public listings, approved fact sheets, general writing help, your own notes without personal data.' },
+    { tone: 'amber', label: 'Amber: mask first', text: 'Client emails, internal reports, sales sheets. Replace names and numbers with tags like [CLIENT-01].' },
+    { tone: 'red', label: 'Red: never paste', text: 'ID and passport numbers, bank details, passwords, salary and medical records, confidential deals.' },
+  ],
+  rules: [
+    'AI drafts, people decide.',
+    'Check every price, date, number and name against the source.',
+    'Use the company workspace, not personal accounts.',
+    'People make decisions about clients, tenants and staff, never AI alone.',
+    'You are responsible for anything you send, even if AI wrote it.',
+  ],
+}
+
+export const results = {
+  note: 'Illustrative examples, not measured results. We measure real before-and-after times with every client.',
+  rows: [
+    { task: 'Prepare a report', before: 120, after: 45 },
+    { task: 'Prepare a presentation', before: 180, after: 90 },
+    { task: 'Summarise a meeting', before: 30, after: 10 },
+    { task: 'Draft an email', before: 15, after: 5 },
+  ],
+  kpis: ['Time saved', 'Adoption', 'Quality', 'Confidence', 'Safety incidents'],
+}
+
+export const packages = [
+  {
+    name: 'Essentials',
+    length: '4 sessions',
+    for: 'A first step for one team',
+    items: ['AI basics and safe use', 'Prompting on real tasks', 'Files, voice and meetings', 'Personal prompt library'],
+  },
+  {
+    name: 'Full programme',
+    length: '8 weeks + 90 days',
+    for: 'Company-wide adoption',
+    featured: true,
+    items: ['Everything in Essentials', 'Department labs on real work', 'One measured workflow per team', 'AI Champions and follow-up'],
+  },
+  {
+    name: 'Workflow & automation',
+    length: 'Project-based',
+    for: 'Teams ready to automate',
+    items: ['Task discovery and scoring', 'Templates, formulas and macros', 'Custom assistants', 'Documented, owned workflows'],
+  },
+]
+
+export const toolkit = [
+  'AI Basics guide in plain English',
+  'Prompt library by department',
+  'Workflow and automation playbook',
+  'One-page AI use policy draft',
+  'Use-case inventory',
+  'Adoption and time-saved tracker',
+]
+
+export const faqs = [
+  {
+    q: 'Do our people need technical skills?',
+    a: 'No. The programme is built for experienced professionals who have never used AI. If you can write an email, you can learn this.',
+  },
+  {
+    q: 'Which AI tool do you teach?',
+    a: 'Whichever your company has approved: ChatGPT, Gemini, Copilot or Claude. The skills (clear prompts, checking results, protecting data) work in all of them.',
+  },
+  {
+    q: 'Is our data safe?',
+    a: 'Safe use is taught in every session. Staff learn what can be shared, what must be masked and what must never be pasted. We use made-up practice documents, not your real records.',
+  },
+  {
+    q: 'Will people start relying on AI blindly?',
+    a: 'The opposite. We teach that AI can be confidently wrong, and practise spotting its mistakes. Their experience is the safety net.',
+  },
+  {
+    q: 'How do we know it worked?',
+    a: 'We time real tasks before and after, and track adoption, quality and confidence at week 8 and day 90.',
+  },
+]
