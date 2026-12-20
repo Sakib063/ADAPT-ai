@@ -408,12 +408,12 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer">
+      {/* <footer className="footer">
         <div className="wrap footer-inner">
           <span>{brand.name}: {brand.fullName}</span>
           <a href={`mailto:${brand.email}`}>{brand.email}</a>
         </div>
-      </footer>
+      </footer> */}
     </>
   )
 }
