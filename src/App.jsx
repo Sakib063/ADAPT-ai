@@ -64,7 +64,6 @@ function Header({ lang, onLangChange }) {
             <small>{brand.fullName}</small>
           </span>
         </a>
-        <LanguageSwitch lang={lang} onChange={onLangChange} />
         <button
           className="menu-btn"
           aria-expanded={open}
@@ -79,6 +78,7 @@ function Header({ lang, onLangChange }) {
           ))}
           <a className="btn btn-small" href="#contact" onClick={() => setOpen(false)}>{ui.talk}</a>
         </nav>
+        <LanguageSwitch lang={lang} onChange={onLangChange} />
       </div>
     </header>
   )

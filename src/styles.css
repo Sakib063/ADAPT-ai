@@ -90,7 +90,7 @@ a { color: var(--brand); }
   flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
   background: var(--brand); color: var(--brand-ink); font-size: 0.95rem;
 }
-.nav { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 18px; margin-left: auto; white-space: nowrap; }
 .nav a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 .nav a:not(.btn):hover { color: var(--ink); }
 .menu-btn { display: none; }
@@ -107,7 +107,7 @@ a { color: var(--brand); }
 .btn-light { background: var(--brand-ink); color: var(--brand); border-color: var(--brand-ink); }
 
 /* Language switch */
-.toggle.lang-switch { flex: none; margin: 0 0 0 auto; }
+.toggle.lang-switch { flex: none; margin: 0; }
 .toggle.lang-switch button { font-size: 0.85rem; padding: 4px 11px; white-space: nowrap; }
 
 /* Bangla: letters join along the top line and stack vertically, so no letter-spacing and taller lines */
@@ -347,7 +347,7 @@ a { color: var(--brand); }
 /* The menu collapses early: the links, logo and language switch need about 1100px */
 @media (max-width: 1160px) {
   .menu-btn {
-    display: block; font: inherit; font-size: 0.9rem; background: none; color: var(--ink);
+    display: block; margin-left: auto; font: inherit; font-size: 0.9rem; background: none; color: var(--ink);
     border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer;
   }
   .nav {
