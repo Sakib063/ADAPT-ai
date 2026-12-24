@@ -1,6 +1,96 @@
 // All page text lives here so it can be edited without touching the layout.
 // Brand name, contact email and copy are placeholders: replace before going live.
 
+// Bangla text is in content.bn.js: keep the same exports, keys and order in both files.
+
+// Menu labels, headings, buttons and page metadata.
+export const ui = {
+  locale: 'en',
+  pageTitle: 'ADAPT | AI-Driven Automation & Productivity Training',
+  pageDescription: 'Practical AI training and workflow design for experienced professionals who are new to AI.',
+  skip: 'Skip to content',
+  menu: 'Menu',
+  close: 'Close',
+  language: 'Language',
+  talk: 'Talk to us',
+  bookCall: 'Book a discovery call',
+  seeHow: 'See how it works',
+  nav: [
+    ['what', 'What we do'],
+    ['how', 'How we work'],
+    ['teams', 'Use cases'],
+    ['safe', 'Safe use'],
+    ['packages', 'Packages'],
+    ['about', 'About us'],
+    ['faq', 'FAQ'],
+  ],
+  sections: {
+    problem: { eyebrow: 'The problem' },
+    what: {
+      eyebrow: 'What we do',
+      title: 'We don’t just teach ChatGPT. We change how the work gets done.',
+      intro: 'Engineers who understand both the tools and the people using them. Three parts, always together:',
+    },
+    how: {
+      eyebrow: 'How we work',
+      title: 'A simple, repeatable method',
+      intro: 'Every engagement follows the same seven steps, starting with the work, not the tool.',
+    },
+    teams: {
+      eyebrow: 'Use cases',
+      title: 'Built around each team’s real work',
+      intro: 'Every department practises on its own documents, reports and emails. Pick a team:',
+    },
+    skills: {
+      eyebrow: 'Skills we teach',
+      title: 'Better prompts, better results',
+      intro: 'One easy formula, used in every session.',
+    },
+    automation: {
+      eyebrow: 'Automation',
+      title: 'From a saved prompt to a workflow that runs itself',
+      intro: 'We move teams up one level at a time, and only when the level below works. The more sensitive the data, the more the work stays in your own tools.',
+    },
+    safe: {
+      eyebrow: 'Safe use',
+      title: 'Responsible AI is part of every session',
+      intro: 'Staff learn not to rely on AI blindly, not to share confidential information, and to check everything before it goes out.',
+    },
+    results: { eyebrow: 'Results', title: 'We measure the work, not just the usage' },
+    packages: { eyebrow: 'Packages', title: 'Start small or go company-wide' },
+    about: { eyebrow: 'About us' },
+    faq: { eyebrow: 'FAQ', title: 'Common questions' },
+  },
+  resultsIntro: (kpis) =>
+    `We track ${kpis.join(', ').toLowerCase()}, before the programme, at week 8 and at day 90.`,
+  programmeTitle: 'The full programme at a glance',
+  programmeNote:
+    'Two 90-minute sessions a week, mostly hands-on. Groups of 12–20. Short sessions for leadership.',
+  departments: 'Departments',
+  departmentHeading: (name) => `What ${name.toLowerCase()} teams use AI for`,
+  watchOut: 'Watch out',
+  promptExample: 'Prompt example',
+  weakPrompt: 'Weak prompt',
+  strongPrompt: 'Strong prompt',
+  weakNote: 'Too vague. The AI has to guess, and guesses are where mistakes come from.',
+  strongNote: 'Clear role, task, audience, format and limits. Usable on the first or second try.',
+  before: 'Before',
+  withAi: 'With AI',
+  minutes: 'min',
+  level: 'Level',
+  exampleTitle: 'Example: monthly salary process.',
+  exampleText:
+    'AI helps build the salary sheet formulas, the automatic mistake checks and a Word mail merge for payslips, all tested on made-up rows. Each month, Excel and Word do the work on the payroll officer’s own computer. The AI never sees a real name or salary.',
+  mostComplete: 'Most complete',
+  toolkitTitle: 'Every client keeps the toolkit',
+  teamTitle: 'Meet the team',
+  teamMember: (n, total) => `Team member ${n} of ${total}`,
+  ctaTitle: 'Find the two hours a week your team could get back',
+  ctaText:
+    'A free 30-minute discovery call. We look at one real task together and show you what an AI-assisted version could look like.',
+  mailSubject: 'Discovery call',
+}
+
 export const brand = {
   name: 'ADAPT',
   fullName: 'AI-Driven Automation & Productivity Training',

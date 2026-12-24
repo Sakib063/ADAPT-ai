@@ -1,18 +1,42 @@
-import { useState } from 'react'
-import {
-  brand, hero, problem, pillars, method, programme, departments, craft, prompts,
-  automation, safety, results, packages, toolkit, faqs, about, team,
-} from './content.js'
+import { createContext, useContext, useEffect, useState } from 'react'
+import * as en from './content.js'
+import * as bn from './content.bn.js'
 
-const nav = [
-  ['what', 'What we do'],
-  ['how', 'How we work'],
-  ['teams', 'Use cases'],
-  ['safe', 'Safe use'],
-  ['packages', 'Packages'],
-  ['about', 'About us'],
-  ['faq', 'FAQ'],
-]
+const languages = { en, bn }
+const LANG_KEY = 'adapt-lang'
+const ContentContext = createContext(en)
+const useContent = () => useContext(ContentContext)
+
+// A saved choice wins, then the browser's language, then English.
+function initialLang() {
+  try {
+    const saved = localStorage.getItem(LANG_KEY)
+    if (Object.hasOwn(languages, saved)) return saved
+  } catch {
+    // Storage can be blocked; fall through to the browser's language.
+  }
+  return navigator.language?.toLowerCase().startsWith('bn') ? 'bn' : 'en'
+}
+
+function LanguageSwitch({ lang, onChange }) {
+  const { ui } = useContent()
+  return (
+    <div className="toggle lang-switch" role="group" aria-label={ui.language}>
+      {[['en', 'EN', 'English'], ['bn', 'বাংলা', 'বাংলা']].map(([code, label, name]) => (
+        <button
+          key={code}
+          lang={code}
+          aria-label={name}
+          className={lang === code ? 'on' : ''}
+          aria-pressed={lang === code}
+          onClick={() => onChange(code)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 function Section({ id, eyebrow, title, intro, children, tint }) {
   return (
@@ -27,7 +51,8 @@ function Section({ id, eyebrow, title, intro, children, tint }) {
   )
 }
 
-function Header() {
+function Header({ lang, onLangChange }) {
+  const { ui, brand } = useContent()
   const [open, setOpen] = useState(false)
   return (
     <header className="header">
@@ -39,19 +64,20 @@ function Header() {
             <small>{brand.fullName}</small>
           </span>
         </a>
+        <LanguageSwitch lang={lang} onChange={onLangChange} />
         <button
           className="menu-btn"
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? 'Close' : 'Menu'}
+          {open ? ui.close : ui.menu}
         </button>
         <nav id="site-nav" className={open ? 'nav open' : 'nav'}>
-          {nav.map(([id, label]) => (
+          {ui.nav.map(([id, label]) => (
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a className="btn btn-small" href="#contact" onClick={() => setOpen(false)}>Talk to us</a>
+          <a className="btn btn-small" href="#contact" onClick={() => setOpen(false)}>{ui.talk}</a>
         </nav>
       </div>
     </header>
@@ -59,6 +85,7 @@ function Header() {
 }
 
 function Hero() {
+  const { ui, hero } = useContent()
   return (
     <section className="hero" id="top">
       <div className="wrap">
@@ -66,8 +93,8 @@ function Hero() {
         <h1>{hero.title}</h1>
         <p className="lead">{hero.lead}</p>
         <div className="actions">
-          <a className="btn" href="#contact">Book a discovery call</a>
-          <a className="btn btn-ghost" href="#how">See how it works</a>
+          <a className="btn" href="#contact">{ui.bookCall}</a>
+          <a className="btn btn-ghost" href="#how">{ui.seeHow}</a>
         </div>
         <dl className="stats">
           {hero.stats.map((s) => (
@@ -83,11 +110,12 @@ function Hero() {
 }
 
 function Departments() {
+  const { ui, departments } = useContent()
   const [active, setActive] = useState(0)
   const d = departments[active]
   return (
     <div className="tabs">
-      <div className="tab-list" role="tablist" aria-label="Departments">
+      <div className="tab-list" role="tablist" aria-label={ui.departments}>
         {departments.map((dep, i) => (
           <button
             key={dep.name}
@@ -104,13 +132,13 @@ function Departments() {
       </div>
       <div className="tab-panel" id="dept-panel" role="tabpanel" aria-labelledby={`tab-${active}`}>
         <div>
-          <h3>What {d.name.toLowerCase()} teams use AI for</h3>
+          <h3>{ui.departmentHeading(d.name)}</h3>
           <ul className="checks">
             {d.tasks.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </div>
         <aside className="watch">
-          <strong>Watch out</strong>
+          <strong>{ui.watchOut}</strong>
           <p>{d.watch}</p>
         </aside>
       </div>
@@ -119,40 +147,40 @@ function Departments() {
 }
 
 function PromptDemo() {
+  const { ui, prompts } = useContent()
   const [strong, setStrong] = useState(true)
   return (
     <div className="prompt-demo">
-      <div className="toggle" role="group" aria-label="Prompt example">
-        <button className={!strong ? 'on' : ''} aria-pressed={!strong} onClick={() => setStrong(false)}>Weak prompt</button>
-        <button className={strong ? 'on' : ''} aria-pressed={strong} onClick={() => setStrong(true)}>Strong prompt</button>
+      <div className="toggle" role="group" aria-label={ui.promptExample}>
+        <button className={!strong ? 'on' : ''} aria-pressed={!strong} onClick={() => setStrong(false)}>{ui.weakPrompt}</button>
+        <button className={strong ? 'on' : ''} aria-pressed={strong} onClick={() => setStrong(true)}>{ui.strongPrompt}</button>
       </div>
       <pre className={strong ? 'prompt good' : 'prompt bad'}>{strong ? prompts.strong : prompts.weak}</pre>
       <p className="small">
-        {strong
-          ? 'Clear role, task, audience, format and limits. Usable on the first or second try.'
-          : 'Too vague. The AI has to guess, and guesses are where mistakes come from.'}
+        {strong ? ui.strongNote : ui.weakNote}
       </p>
     </div>
   )
 }
 
 function Results() {
+  const { ui, results } = useContent()
   const max = Math.max(...results.rows.map((r) => r.before))
   return (
     <div className="results">
       <div className="legend" aria-hidden="true">
-        <span><i className="sw before" /> Before</span>
-        <span><i className="sw after" /> With AI</span>
+        <span><i className="sw before" /> {ui.before}</span>
+        <span><i className="sw after" /> {ui.withAi}</span>
       </div>
       {results.rows.map((r) => (
         <div className="bar-row" key={r.task}>
           <span className="bar-label">{r.task}</span>
           <div className="bars">
             <div className="bar before" style={{ width: `${(r.before / max) * 100}%` }}>
-              <span>{r.before} min</span>
+              <span>{r.before.toLocaleString(ui.locale)} {ui.minutes}</span>
             </div>
             <div className="bar after" style={{ width: `${(r.after / max) * 100}%` }}>
-              <span>{r.after} min</span>
+              <span>{r.after.toLocaleString(ui.locale)} {ui.minutes}</span>
             </div>
           </div>
         </div>
@@ -163,6 +191,7 @@ function Results() {
 }
 
 function Faq() {
+  const { faqs } = useContent()
   const [open, setOpen] = useState(0)
   return (
     <div className="faq">
@@ -180,14 +209,37 @@ function Faq() {
 }
 
 export default function App() {
+  const [lang, setLang] = useState(initialLang)
+  const content = languages[lang]
+  const {
+    ui, brand, problem, pillars, method, programme, craft, automation, safety, results,
+    packages, toolkit, about, team,
+  } = content
+  const num = (n, digits = 1) => n.toLocaleString(ui.locale, { minimumIntegerDigits: digits })
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = ui.pageTitle
+    document.querySelector('meta[name="description"]')?.setAttribute('content', ui.pageDescription)
+  }, [lang, ui])
+
+  function changeLang(next) {
+    setLang(next)
+    try {
+      localStorage.setItem(LANG_KEY, next)
+    } catch {
+      // Storage can be blocked; the switch still works for this visit.
+    }
+  }
+
   return (
-    <>
-      <a className="skip" href="#what">Skip to content</a>
-      <Header />
+    <ContentContext.Provider value={content}>
+      <a className="skip" href="#what">{ui.skip}</a>
+      <Header lang={lang} onLangChange={changeLang} />
       <main>
         <Hero />
 
-        <Section eyebrow="The problem" title={problem.title} tint>
+        <Section {...ui.sections.problem} title={problem.title} tint>
           <div className="grid three">
             {problem.points.map((p) => (
               <div className="card" key={p.title}>
@@ -198,16 +250,11 @@ export default function App() {
           </div>
         </Section>
 
-        <Section
-          id="what"
-          eyebrow="What we do"
-          title="We don’t just teach ChatGPT. We change how the work gets done."
-          intro="Engineers who understand both the tools and the people using them. Three parts, always together:"
-        >
+        <Section id="what" {...ui.sections.what}>
           <div className="grid three">
             {pillars.map((p, i) => (
               <div className="card pillar" key={p.key}>
-                <span className="num">0{i + 1}</span>
+                <span className="num">{num(i + 1, 2)}</span>
                 <h3>{p.key}</h3>
                 <p>{p.text}</p>
               </div>
@@ -215,17 +262,11 @@ export default function App() {
           </div>
         </Section>
 
-        <Section
-          id="how"
-          eyebrow="How we work"
-          title="A simple, repeatable method"
-          intro="Every engagement follows the same seven steps, starting with the work, not the tool."
-          tint
-        >
+        <Section id="how" {...ui.sections.how} tint>
           <ol className="steps">
             {method.map((m, i) => (
               <li key={m.step}>
-                <span className="step-num">{i + 1}</span>
+                <span className="step-num">{num(i + 1)}</span>
                 <div>
                   <strong>{m.step}</strong>
                   <p>{m.text}</p>
@@ -234,7 +275,7 @@ export default function App() {
             ))}
           </ol>
 
-          <h3 className="sub">The full programme at a glance</h3>
+          <h3 className="sub">{ui.programmeTitle}</h3>
           <div className="timeline">
             {programme.map((p) => (
               <div className="phase" key={p.phase}>
@@ -246,26 +287,14 @@ export default function App() {
               </div>
             ))}
           </div>
-          <p className="small">
-            Two 90-minute sessions a week, mostly hands-on. Groups of 12–20. Short sessions for leadership.
-          </p>
+          <p className="small">{ui.programmeNote}</p>
         </Section>
 
-        <Section
-          id="teams"
-          eyebrow="Use cases"
-          title="Built around each team’s real work"
-          intro="Every department practises on its own documents, reports and emails. Pick a team:"
-        >
+        <Section id="teams" {...ui.sections.teams}>
           <Departments />
         </Section>
 
-        <Section
-          eyebrow="Skills we teach"
-          title="Better prompts, better results"
-          intro="One easy formula, used in every session."
-          tint
-        >
+        <Section {...ui.sections.skills} tint>
           <div className="craft-layout">
             <ul className="craft">
               {craft.map((c) => (
@@ -282,35 +311,22 @@ export default function App() {
           </div>
         </Section>
 
-        <Section
-          eyebrow="Automation"
-          title="From a saved prompt to a workflow that runs itself"
-          intro="We move teams up one level at a time, and only when the level below works. The more sensitive the data, the more the work stays in your own tools."
-        >
+        <Section {...ui.sections.automation}>
           <div className="levels">
             {automation.map((a) => (
               <div className="level" key={a.level}>
-                <span className="level-num">Level {a.level}</span>
+                <span className="level-num">{ui.level} {num(a.level)}</span>
                 <h3>{a.title}</h3>
                 <p>{a.text}</p>
               </div>
             ))}
           </div>
           <div className="example">
-            <strong>Example: monthly salary process.</strong> AI helps build the salary sheet formulas, the
-            automatic mistake checks and a Word mail merge for payslips, all tested on made-up rows. Each
-            month, Excel and Word do the work on the payroll officer’s own computer. The AI never sees a real
-            name or salary.
+            <strong>{ui.exampleTitle}</strong> {ui.exampleText}
           </div>
         </Section>
 
-        <Section
-          id="safe"
-          eyebrow="Safe use"
-          title="Responsible AI is part of every session"
-          intro="Staff learn not to rely on AI blindly, not to share confidential information, and to check everything before it goes out."
-          tint
-        >
+        <Section id="safe" {...ui.sections.safe} tint>
           <div className="lights">
             {safety.lights.map((l) => (
               <div className={`light ${l.tone}`} key={l.tone}>
@@ -324,24 +340,15 @@ export default function App() {
           </ul>
         </Section>
 
-        <Section
-          eyebrow="Results"
-          title="We measure the work, not just the usage"
-          intro={`We track ${results.kpis.join(', ').toLowerCase()}, before the programme, at week 8 and at day 90.`}
-        >
+        <Section {...ui.sections.results} intro={ui.resultsIntro(results.kpis)}>
           <Results />
         </Section>
 
-        <Section
-          id="packages"
-          eyebrow="Packages"
-          title="Start small or go company-wide"
-          tint
-        >
+        <Section id="packages" {...ui.sections.packages} tint>
           <div className="grid three">
             {packages.map((p) => (
               <div className={p.featured ? 'card package featured' : 'card package'} key={p.name}>
-                {p.featured && <span className="badge">Most complete</span>}
+                {p.featured && <span className="badge">{ui.mostComplete}</span>}
                 <h3>{p.name}</h3>
                 <p className="pkg-meta">{p.length} · {p.for}</p>
                 <ul className="checks">
@@ -350,13 +357,13 @@ export default function App() {
               </div>
             ))}
           </div>
-          <h3 className="sub">Every client keeps the toolkit</h3>
+          <h3 className="sub">{ui.toolkitTitle}</h3>
           <ul className="toolkit">
             {toolkit.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </Section>
 
-        <Section id="about" eyebrow="About us" title={about.title}>
+        <Section id="about" {...ui.sections.about} title={about.title}>
           <div className="about">
             <div className="about-text">
               {about.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
@@ -371,12 +378,13 @@ export default function App() {
             </ul>
           </div>
 
-          <h3 className="sub">Meet the team</h3>
+          <h3 className="sub">{ui.teamTitle}</h3>
           <div className="team">
             {team.map((m, i) => (
               <article className="member" key={m.role}>
                 <div className="avatar" aria-hidden="true">
-                  {m.role.split(/[\s&]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')}
+                  {/* English initials in both languages: Bangla letters don't abbreviate well */}
+                  {en.team[i].role.split(/[\s&]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')}
                 </div>
                 <h4>{m.name}</h4>
                 <p className="member-role">{m.role}</p>
@@ -384,25 +392,22 @@ export default function App() {
                 <ul className="tags">
                   {m.focus.map((f) => <li key={f}>{f}</li>)}
                 </ul>
-                <span className="sr-only">Team member {i + 1} of {team.length}</span>
+                <span className="sr-only">{ui.teamMember(num(i + 1), num(team.length))}</span>
               </article>
             ))}
           </div>
         </Section>
 
-        <Section id="faq" eyebrow="FAQ" title="Common questions" tint>
+        <Section id="faq" {...ui.sections.faq} tint>
           <Faq />
         </Section>
 
         <section id="contact" className="cta">
           <div className="wrap">
-            <h2>Find the two hours a week your team could get back</h2>
-            <p>
-              A free 30-minute discovery call. We look at one real task together and show you what an
-              AI-assisted version could look like.
-            </p>
-            <a className="btn btn-light" href={`mailto:${brand.email}?subject=Discovery%20call`}>
-              Book a discovery call
+            <h2>{ui.ctaTitle}</h2>
+            <p>{ui.ctaText}</p>
+            <a className="btn btn-light" href={`mailto:${brand.email}?subject=${encodeURIComponent(ui.mailSubject)}`}>
+              {ui.bookCall}
             </a>
           </div>
         </section>
@@ -414,6 +419,6 @@ export default function App() {
           <a href={`mailto:${brand.email}`}>{brand.email}</a>
         </div>
       </footer> */}
-    </>
+    </ContentContext.Provider>
   )
 }

@@ -15,10 +15,11 @@ hosted anywhere (Netlify, Vercel, GitHub Pages, any web server).
 
 ## Edit the content
 
-All text is in `src/content.js`: brand name, contact email, sections, departments, packages
-and FAQ. Layout is in `src/App.jsx`, styles in `src/styles.css` (light and dark mode).
+The site is in English and Bangla, with a language switch in the header. All text is in
+`src/content.js` (English) and `src/content.bn.js` (Bangla): brand name, contact email, headings,
+departments, packages and FAQ. Both files have the same structure, so make every change in both. Layout is in `src/App.jsx`, styles in `src/styles.css` (light and dark mode).
 
 Before going live, replace the placeholders:
-- `brand.email` (hello@example.com)
+- `brand.email` (hello@example.com), in both content files
 - The four `team` entries ("Team member name"): real names, roles and bios
 - The before/after times in `results`, which are illustrative, not measured
