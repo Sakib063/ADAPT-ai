@@ -271,7 +271,7 @@ a { color: var(--brand); }
 .bar-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .bar-label { font-weight: 600; font-size: 0.95rem; }
 .bars { display: grid; gap: 4px; }
-.bar { height: 22px; border-radius: 4px; display: flex; align-items: center; min-width: 68px; }
+.bar { height: 22px; border-radius: 4px; display: flex; align-items: center; min-width: max-content; }
 .bar span { font-size: 0.78rem; font-weight: 600; padding: 0 8px; white-space: nowrap; }
 .bar.before span { color: var(--ink); }
 .bar.after span { color: var(--brand-ink); }
