@@ -9,6 +9,7 @@ export const ui = {
   pageTitle: 'ADAPT | AI-Driven Automation & Productivity Training',
   pageDescription: 'Practical AI training and workflow design for experienced professionals who are new to AI.',
   skip: 'Skip to content',
+  motionLabels: { pause: 'Pause animations', play: 'Play animations' },
   menu: 'Menu',
   close: 'Close',
   language: 'Language',
@@ -24,6 +25,8 @@ export const ui = {
     ['about', 'About us'],
     ['faq', 'FAQ'],
   ],
+  basicsNav: 'What is AI?',
+  basicsLink: 'New to AI? Read our 5-minute plain-English guide',
   sections: {
     problem: { eyebrow: 'The problem' },
     what: {
@@ -141,6 +144,16 @@ export const team = [
 ]
 
 export const hero = {
+  story: {
+    chapters: [
+      { title: 'AI takes the first pass', text: 'Repetitive work goes into the tools your company has approved. They draft, summarise and sort.' },
+      { title: 'Everything lands in order', text: 'Drafts come back organised and ready to review. Your people check every result and make the decisions.' },
+      { title: 'Your team gets its time back', text: 'We time real tasks before and after, so you can see exactly what changed.' },
+    ],
+    nav: 'Story chapters',
+    names: ['The pile-up', 'AI helps', 'In order', 'Time back'],
+    scroll: 'Scroll to see it happen',
+  },
   eyebrow: 'AI adoption and enablement',
   title: 'Your people know the work. We help them do it faster with AI, safely.',
   lead:
@@ -376,3 +389,136 @@ export const faqs = [
     a: 'We time real tasks before and after, and track adoption, quality and confidence at week 8 and day 90.',
   },
 ]
+
+// The separate "What is AI?" page (/ai-basics/).
+export const basics = {
+  pageTitle: 'What is AI? A plain-English guide | ADAPT',
+  pageDescription: 'What AI and large language models are, how they work, and what to trust them with. A short guide for non-technical people.',
+  eyebrow: 'AI basics · 5-minute read',
+  title: 'What is AI, and how does it work?',
+  lead: 'A short guide for people who are experts in their own work but new to AI. No technical background needed.',
+  ruleTitle: 'The one rule to remember',
+  rule: 'AI is a fast, helpful assistant that can be confidently wrong. It drafts, you decide.',
+  network: {
+    // [start of a sentence, the word the AI adds]
+    prompts: [['The sky is', 'blue.'], ['Happy birthday to', 'you!'], ['Please find the file', 'attached.'], ['Once upon a', 'time']],
+    ask: 'Try another',
+    caption: 'Your words go in on the left, pass through layers of simple calculations, and a likely next word comes out on the right.',
+  },
+  wordMap: {
+    title: 'See it: a map of words',
+    text: 'Inside the model, words with related meanings sit close together. Pick a word to see its neighbours, or drag to turn the map.',
+    // The order matters: positions are in wordmap.js.
+    words: ['meeting', 'report', 'email', 'manager', 'price', 'salary', 'bank', 'invoice', 'rice', 'tea', 'fish', 'bread', 'rain', 'sun', 'storm', 'cloud'],
+    closest: (word, near) => `Closest to “${word}”: ${near.join(', ')}.`,
+    note: 'A simplified picture with 16 words. Real models learn the positions of many thousands of pieces of text on their own, in far more than three dimensions.',
+  },
+  tokens: {
+    title: 'Try it: cut text into tokens',
+    label: 'Type anything and watch it split:',
+    sample: 'Please summarise yesterday’s meeting.',
+    count: (n, value) => `${n} ${value === 1 ? 'piece' : 'pieces'}`,
+    note: 'A rough picture. Each AI tool cuts text in its own way.',
+  },
+  ai: {
+    eyebrow: 'Start here',
+    title: 'What is AI?',
+    intro: 'Artificial Intelligence (AI) is software that does tasks that normally need human thinking, such as understanding language, recognising pictures or spotting patterns. You already use it: spam filters, map routes and face unlock are all AI.',
+    layersTitle: 'How the words fit together',
+    layers: [
+      { name: 'Artificial intelligence', text: 'Any software that does “thinking” tasks.' },
+      { name: 'Machine learning', text: 'AI that learns from examples instead of following hand-written rules. Example: a spam filter.' },
+      { name: 'Generative AI', text: 'Machine learning that creates new things: text, images, audio.' },
+      { name: 'Large language models (LLMs)', text: 'Generative AI that works with language. This is what powers ChatGPT.' },
+    ],
+  },
+  llm: {
+    eyebrow: 'The engine',
+    title: 'What is an LLM?',
+    intro: 'LLM stands for Large Language Model. Think of a car: ChatGPT is the car you drive, and the LLM is the engine inside it.',
+    words: [
+      { word: 'Large', text: 'It has learned from a huge amount of text: books, websites and articles. More than anyone could read in a lifetime.' },
+      { word: 'Language', text: 'It works with words: reading, writing, summarising, explaining and translating.' },
+      { word: 'Model', text: 'It is a mathematical picture of how words and ideas usually fit together. It is not a library of stored answers.' },
+    ],
+    toolsTitle: 'Popular tools built on LLMs',
+    tools: ['ChatGPT (OpenAI)', 'Gemini (Google)', 'Copilot (Microsoft)', 'Claude (Anthropic)'],
+  },
+  how: {
+    eyebrow: 'How it works',
+    title: 'It predicts the next word, again and again',
+    intro: 'Your phone keyboard suggests the next word as you type. An LLM does the same job, but with far more practice, and it takes your whole request into account.',
+    trainTitle: 'First, it is trained (before you ever use it)',
+    train: [
+      { step: 'It reads', text: 'It goes through a huge amount of text, guessing the next word each time.' },
+      { step: 'It adjusts', text: 'Each wrong guess changes it slightly. After billions of tries, it guesses very well.' },
+      { step: 'People coach it', text: 'People rate its answers, so it learns to be helpful, polite and safer.' },
+    ],
+    answerTitle: 'Then, it answers you',
+    answer: [
+      { step: 'You ask', text: 'Your request is called a prompt.' },
+      { step: 'It splits the text', text: 'Your words are cut into small pieces called tokens.' },
+      { step: 'It predicts', text: 'It works out which piece is likely to come next, and adds it.' },
+      { step: 'It repeats', text: 'It does this until the answer is complete, usually in seconds.' },
+    ],
+  },
+  demo: {
+    title: 'Try it: be the AI',
+    text: 'Press the button to add the most likely next word.',
+    start: 'Thank you for',
+    // Made-up likelihoods. The first option in each step is the one added.
+    steps: [
+      [['your', 0.88], ['the', 0.08], ['being', 0.04]],
+      [['email', 0.46], ['patience', 0.31], ['order', 0.12]],
+      [['about', 0.52], ['and', 0.27], ['yesterday', 0.09]],
+      [['the', 0.64], ['your', 0.18], ['our', 0.1]],
+      [['meeting.', 0.41], ['invoice.', 0.33], ['delay.', 0.15]],
+    ],
+    options: 'Likely next words',
+    next: 'Add next word',
+    restart: 'Start again',
+    done: 'Done. Every word was a likely guess. Nothing was looked up, so the AI does not know whether there really was a meeting.',
+    note: 'Simplified, with made-up percentages. Real tools choose from many thousands of pieces, and do not always pick the top one. That is why the same question can get different answers.',
+  },
+  wrong: {
+    title: 'Why it can sound sure and still be wrong',
+    text: 'An LLM aims for an answer that sounds right, which is not the same as checking that it is right. When it fills a gap with something made up, that is called a hallucination. Some tools can search the web or read your files, which helps, but you still need to check.',
+  },
+  terms: {
+    eyebrow: 'Key words',
+    title: 'Four words you will hear a lot',
+    items: [
+      { word: 'Prompt', text: 'What you type or say to the AI. Clear instructions get better answers.' },
+      { word: 'Token', text: 'A small piece of text. 100 English words are about 130 tokens. Usage limits and costs are often counted in tokens.' },
+      { word: 'Context', text: 'Everything the AI can see in this chat: your messages, its replies and your files. It has a size limit, so very long chats can drift.' },
+      { word: 'Hallucination', text: 'A confident answer that is made up. Always check facts, numbers and names.' },
+    ],
+  },
+  trust: {
+    eyebrow: 'Strengths and limits',
+    title: 'What to use it for, and what to check',
+    goodTitle: 'Usually good at',
+    good: ['Drafting and rewriting emails and reports', 'Summarising long documents', 'Explaining things simply', 'Translating', 'Ideas, outlines and checklists', 'Writing spreadsheet formulas'],
+    checkTitle: 'Always check',
+    check: ['Exact calculations', 'Recent news and events', 'Facts about your company it has not been given', 'Names, dates, quotes and sources', 'Legal, medical and financial points'],
+  },
+  myths: {
+    eyebrow: 'Myths',
+    title: 'Four common misunderstandings',
+    mythLabel: 'Myth',
+    factLabel: 'Fact',
+    show: 'What’s the truth?',
+    hide: 'Hide the answer',
+    items: [
+      { myth: '“It thinks like a person.”', fact: 'It finds patterns in language. It has no feelings, life experience or responsibility for the result.' },
+      { myth: '“It is a search engine.”', fact: 'It writes new text. It only looks things up when web search is switched on.' },
+      { myth: '“It remembers everything I say.”', fact: 'A new chat usually starts fresh, unless the tool has a memory or project feature switched on.' },
+      { myth: '“What I type is always private.”', fact: 'On many personal accounts, chats may be used to improve the product unless you switch that off. Never paste private information about people.' },
+    ],
+  },
+  cta: {
+    title: 'Now you know the basics. Ready to use it at work?',
+    text: 'We teach teams to use AI safely on the tasks they already do every day.',
+    button: 'See how we help',
+  },
+}

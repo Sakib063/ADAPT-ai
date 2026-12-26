@@ -1,113 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import * as en from './content.js'
-import * as bn from './content.bn.js'
-
-const languages = { en, bn }
-const LANG_KEY = 'adapt-lang'
-const ContentContext = createContext(en)
-const useContent = () => useContext(ContentContext)
-
-// A saved choice wins, then the browser's language, then English.
-function initialLang() {
-  try {
-    const saved = localStorage.getItem(LANG_KEY)
-    if (Object.hasOwn(languages, saved)) return saved
-  } catch {
-    // Storage can be blocked; fall through to the browser's language.
-  }
-  return navigator.language?.toLowerCase().startsWith('bn') ? 'bn' : 'en'
-}
-
-function LanguageSwitch({ lang, onChange }) {
-  const { ui } = useContent()
-  return (
-    <div className="toggle lang-switch" role="group" aria-label={ui.language}>
-      {[['en', 'EN', 'English'], ['bn', 'বাংলা', 'বাংলা']].map(([code, label, name]) => (
-        <button
-          key={code}
-          lang={code}
-          aria-label={name}
-          className={lang === code ? 'on' : ''}
-          aria-pressed={lang === code}
-          onClick={() => onChange(code)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function Section({ id, eyebrow, title, intro, children, tint }) {
-  return (
-    <section id={id} className={tint ? 'section tint' : 'section'}>
-      <div className="wrap">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        {title && <h2>{title}</h2>}
-        {intro && <p className="intro">{intro}</p>}
-        {children}
-      </div>
-    </section>
-  )
-}
-
-function Header({ lang, onLangChange }) {
-  const { ui, brand } = useContent()
-  const [open, setOpen] = useState(false)
-  return (
-    <header className="header">
-      <div className="wrap header-inner">
-        <a href="#top" className="logo" onClick={() => setOpen(false)}>
-          <span className="logo-mark" aria-hidden="true">A</span>
-          <span className="logo-text">
-            {brand.name}
-            <small>{brand.fullName}</small>
-          </span>
-        </a>
-        <button
-          className="menu-btn"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? ui.close : ui.menu}
-        </button>
-        <nav id="site-nav" className={open ? 'nav open' : 'nav'}>
-          {ui.nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
-          ))}
-          <a className="btn btn-small" href="#contact" onClick={() => setOpen(false)}>{ui.talk}</a>
-        </nav>
-        <LanguageSwitch lang={lang} onChange={onLangChange} />
-      </div>
-    </header>
-  )
-}
-
-function Hero() {
-  const { ui, hero } = useContent()
-  return (
-    <section className="hero" id="top">
-      <div className="wrap">
-        <p className="eyebrow">{hero.eyebrow}</p>
-        <h1>{hero.title}</h1>
-        <p className="lead">{hero.lead}</p>
-        <div className="actions">
-          <a className="btn" href="#contact">{ui.bookCall}</a>
-          <a className="btn btn-ghost" href="#how">{ui.seeHow}</a>
-        </div>
-        <dl className="stats">
-          {hero.stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.value}</dt>
-              <dd>{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  )
-}
+import { MethodStairs, Story } from './homeInteractive.jsx'
+import { useMotion, useScrollReveal } from './motion.js'
+import { BASICS, Section, Site, useContent } from './site.jsx'
 
 function Departments() {
   const { ui, departments } = useContent()
@@ -130,7 +25,7 @@ function Departments() {
           </button>
         ))}
       </div>
-      <div className="tab-panel" id="dept-panel" role="tabpanel" aria-labelledby={`tab-${active}`}>
+      <div className="tab-panel" key={active} id="dept-panel" role="tabpanel" aria-labelledby={`tab-${active}`}>
         <div>
           <h3>{ui.departmentHeading(d.name)}</h3>
           <ul className="checks">
@@ -208,36 +103,28 @@ function Faq() {
   )
 }
 
-export default function App() {
-  const [lang, setLang] = useState(initialLang)
-  const content = languages[lang]
+function Content() {
   const {
-    ui, brand, problem, pillars, method, programme, craft, automation, safety, results,
-    packages, toolkit, about, team,
-  } = content
-  const num = (n, digits = 1) => n.toLocaleString(ui.locale, { minimumIntegerDigits: digits })
-
-  useEffect(() => {
-    document.documentElement.lang = lang
-    document.title = ui.pageTitle
-    document.querySelector('meta[name="description"]')?.setAttribute('content', ui.pageDescription)
-  }, [lang, ui])
-
-  function changeLang(next) {
-    setLang(next)
-    try {
-      localStorage.setItem(LANG_KEY, next)
-    } catch {
-      // Storage can be blocked; the switch still works for this visit.
-    }
-  }
-
+    ui, brand, hero, problem, pillars, programme, craft, automation, safety, results,
+    packages, toolkit, about, team, num,
+  } = useContent()
+  const [motion, toggleMotion] = useMotion()
+  const main = useRef(null)
+  useScrollReveal(main, motion)
   return (
-    <ContentContext.Provider value={content}>
-      <a className="skip" href="#what">{ui.skip}</a>
-      <Header lang={lang} onLangChange={changeLang} />
-      <main>
-        <Hero />
+    <>
+      <main ref={main} className={motion ? 'motion' : undefined}>
+        <Story motion={motion} onToggleMotion={toggleMotion} />
+        <div className="wrap">
+          <dl className="stats">
+            {hero.stats.map((s) => (
+              <div key={s.label}>
+                <dt>{s.value}</dt>
+                <dd>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
         <Section {...ui.sections.problem} title={problem.title} tint>
           <div className="grid three">
@@ -248,6 +135,7 @@ export default function App() {
               </div>
             ))}
           </div>
+          <p className="guide-link"><a href={BASICS}>{ui.basicsLink}</a></p>
         </Section>
 
         <Section id="what" {...ui.sections.what}>
@@ -263,17 +151,7 @@ export default function App() {
         </Section>
 
         <Section id="how" {...ui.sections.how} tint>
-          <ol className="steps">
-            {method.map((m, i) => (
-              <li key={m.step}>
-                <span className="step-num">{num(i + 1)}</span>
-                <div>
-                  <strong>{m.step}</strong>
-                  <p>{m.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <MethodStairs motion={motion} />
 
           <h3 className="sub">{ui.programmeTitle}</h3>
           <div className="timeline">
@@ -419,6 +297,14 @@ export default function App() {
           <a href={`mailto:${brand.email}`}>{brand.email}</a>
         </div>
       </footer> */}
-    </ContentContext.Provider>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <Site page="home" skipTo="#what">
+      <Content />
+    </Site>
   )
 }
