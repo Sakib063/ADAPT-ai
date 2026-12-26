@@ -11,6 +11,9 @@ import { createStage, themeColors } from './stage.js'
 
 const ROWS = 5 // one kind of paper per row once sorted
 const COLUMNS = 14
+const STRAYS = 5 // extra loose papers per kind, which keep the text side of wide screens alive
+// Same condition as the stacked story layout in styles.css.
+const STACKED = '(max-width: 820px), (max-aspect-ratio: 1/1)'
 
 const clamp = (v) => Math.min(1, Math.max(0, v))
 const smooth = (v) => { const t = clamp(v); return t * t * (3 - 2 * t) }
@@ -75,10 +78,13 @@ const DUST_VERTEX = /* glsl */ `
   varying float vSeed;
   varying float vShine;
   mat2 turn(float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)); }
+  // One particle in four never joins in: it drifts across the whole screen in every chapter.
+  float loose() { return step(0.75, fract(aSeed * 13.7)); }
   float arrive(float start) { return smoothstep(0.0, 1.0, clamp((uAt - start - aSeed * 0.3) / 0.6, 0.0, 1.0)); }
   void main() {
     vec3 cloud = position;
     cloud.xz = turn(uTime * 0.05 + aSeed) * cloud.xz;
+    float free = loose();
     float toCore = arrive(0.05);
     vec3 core = aCore * (1.0 + 0.08 * sin(uTime * 2.0 + aSeed * 40.0));
     core.xz = turn(uTime * (0.3 + aSeed * 0.5) + (1.0 - toCore) * 3.0) * core.xz;
@@ -86,8 +92,8 @@ const DUST_VERTEX = /* glsl */ `
     vec3 clock = aClock;
     if (aHand > 0.5) clock.xy = turn(aHand > 1.5 ? uHand / 12.0 : uHand) * clock.xy;
     clock += 0.018 * sin(uTime * 3.0 + aSeed * vec3(90.0, 70.0, 50.0));
-    float toClock = arrive(2.1);
-    vec3 p = mix(mix(mix(cloud, core, toCore), dust, arrive(1.05)), clock, toClock);
+    float toClock = arrive(2.1) * (1.0 - free);
+    vec3 p = mix(mix(mix(cloud, core, toCore), dust, max(arrive(1.05), free)), clock, toClock);
 
     // The pointer parts the particles like a hand through smoke.
     vec3 away = p - uPointer;
@@ -125,7 +131,7 @@ function createDust(count, colors) {
     const pick = () => direction.randomDirection()
     pick().multiplyScalar(between(2, 11)).toArray(data.position, i * 3)
     pick().multiplyScalar(1.5 + Math.random() ** 4 * 1.6).toArray(data.aCore, i * 3)
-    data.aDust.set([between(-9, 9), between(-4.5, 4.5), between(-3.5, 4)], i * 3)
+    data.aDust.set([between(-12, 8), between(-4.6, 4.6), between(-3.5, 4)], i * 3)
     // Clock: rim, twelve marks, a minute hand and an hour hand (drawn pointing up, then turned).
     const part = i / count
     const thin = () => between(-0.035, 0.035)
@@ -174,7 +180,7 @@ function createPapers() {
   const geometry = new PlaneGeometry(0.95, 1.19)
   const meshes = Object.values(PAPERS).map((draw) => {
     const material = new MeshStandardMaterial({ map: paperTexture(draw), side: DoubleSide, alphaTest: 0.5, roughness: 0.75 })
-    const mesh = new InstancedMesh(geometry, material, COLUMNS)
+    const mesh = new InstancedMesh(geometry, material, COLUMNS + STRAYS)
     mesh.frustumCulled = false
     return mesh
   })
@@ -197,11 +203,40 @@ function createPapers() {
       rimTurn: new Quaternion().setFromEuler(new Euler(0, 0, -place)),
     }
   })
+  const strays = Array.from({ length: ROWS * STRAYS }, (_, i) => ({
+    row: i % ROWS,
+    slot: COLUMNS + Math.floor(i / ROWS),
+    start: (i * 0.618) % 1,
+    pace: between(0.035, 0.055),
+    // Above or below the text, as a share of half the screen height.
+    lane: (i % 2 ? 1 : -1) * between(0.55, 1),
+    depth: between(-1.5, 0.6),
+    size: between(0.5, 0.85),
+    tilt: new Vector3(between(0, 6), between(0, 6), between(0, 6)),
+  }))
   const position = new Vector3()
   const turn = new Quaternion()
   const euler = new Euler()
   const size = new Vector3()
   const matrix = new Matrix4()
+
+  // Loose papers cross the text side: into the core while AI works, and drifting past the clock.
+  // `left` and `top` are the edges of the view, in the story's own units.
+  function updateStrays(at, time, show, left, top) {
+    const amount = show * track([1, 1, 0, 0.7], at)
+    const end = track([-3, 0, 0, -4.4], at)
+    const funnel = track([0, 1, 1, 0], at)
+    for (const p of strays) {
+      const along = (p.start + time * p.pace) % 1
+      const x = mix(left - 1, end, along)
+      const narrowing = 1 - funnel * smooth((x + 4.2) / 4.2)
+      position.set(x, p.lane * top * narrowing + Math.sin(time * 0.5 + p.start * 20) * 0.12, p.depth * narrowing)
+      euler.set(p.tilt.x + time * 0.3, p.tilt.y + time * 0.25, p.tilt.z + time * 0.15)
+      const visible = smooth(along / 0.12) * smooth((1 - along) / 0.2)
+      matrix.compose(position, turn.setFromEuler(euler), size.setScalar(Math.max(0.0001, p.size * visible * amount)))
+      meshes[p.row].setMatrixAt(p.slot, matrix)
+    }
+  }
 
   function update(at, time) {
     papers.forEach((p, i) => {
@@ -230,7 +265,7 @@ function createPapers() {
     })
     for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true
   }
-  return { meshes, update }
+  return { meshes, update, updateStrays }
 }
 
 export function createStory(canvas) {
@@ -252,6 +287,7 @@ export function createStory(canvas) {
   )
   world.add(...papers.meshes, dust, core)
 
+  const stacked = window.matchMedia(STACKED)
   let goal = 0
   let at = 0
   let time = 8
@@ -268,7 +304,7 @@ export function createStory(canvas) {
       at = motion ? at + (goal - at) * (1 - Math.exp(-dt * 4.5)) : goal
       if (Math.abs(goal - at) < 0.0005) at = goal
       const { camera, renderer } = stage
-      const wide = camera.aspect > 1.05
+      const wide = !stacked.matches
       const follow = 1 - Math.exp(-dt * 3)
       lean.x += ((motion ? pointer.x : 0) - lean.x) * follow
       lean.y += ((motion ? pointer.y : 0) - lean.y) * follow
@@ -286,6 +322,8 @@ export function createStory(canvas) {
       core.material.uniforms.uTime.value = time
       core.material.uniforms.uHeat.value = heat
 
+      const halfHeight = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
+      papers.updateStrays(at, time, wide && motion ? 1 : 0, -halfHeight * camera.aspect - world.position.x, halfHeight)
       papers.update(at, time)
 
       // Backwards: the clock gives time back.
@@ -296,8 +334,7 @@ export function createStory(canvas) {
       u.uHand.value = 0.9 + hand
       u.uPixels.value = renderer.domElement.height * 1.35
       if (pointer.active && motion) {
-        const half = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
-        u.uPointer.value.set(pointer.x * half * camera.aspect - world.position.x, -pointer.y * half - world.position.y, 0)
+        u.uPointer.value.set(pointer.x * halfHeight * camera.aspect - world.position.x, -pointer.y * halfHeight - world.position.y, 0)
       } else {
         u.uPointer.value.set(99, 99, 0)
       }
