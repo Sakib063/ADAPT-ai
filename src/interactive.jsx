@@ -32,9 +32,6 @@ export function Network({ motion, onToggleMotion }) {
       <p className="small">{network.caption}</p>
       <div className="network-actions">
         <button className="btn btn-small" onClick={() => setTurn(turn + 1)}>{network.ask}</button>
-        <button className="btn btn-small btn-ghost" onClick={onToggleMotion}>
-          {motion ? motionLabels.pause : motionLabels.play}
-        </button>
       </div>
     </div>
   )

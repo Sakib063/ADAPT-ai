@@ -23,7 +23,6 @@ export const ui = {
     ['safe', 'Safe use'],
     ['packages', 'Packages'],
     ['about', 'About us'],
-    ['faq', 'FAQ'],
   ],
   basicsNav: 'What is AI?',
   basicsLink: 'New to AI? Read our 5-minute plain-English guide',
